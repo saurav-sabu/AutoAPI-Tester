@@ -1,0 +1,110 @@
+apis:
+  - path: /users
+    method: GET
+    summary: Retrieve a list of users
+    description: Returns all users with optional pagination filter.
+    parameters:
+      query:
+        - name: page
+          type: integer
+          required: false
+          description: Page number for pagination.
+        - name: limit
+          type: integer
+          required: false
+          description: Number of users to return per page.
+      header:
+        - name: X-Request-ID
+          type: string
+          required: false
+          description: Unique request identifier.
+    requestBody: null
+    responses:
+      "200":
+        description: List of users successfully retrieved.
+      "400":
+        description: Invalid query parameters.
+
+  - path: /users/{userId}
+    method: GET
+    summary: Get user details
+    description: Fetches details for a specific user.
+    parameters:
+      path:
+        - name: userId
+          type: string
+          required: true
+          description: ID of the user.
+      header: []
+      query: []
+    requestBody: null
+    responses:
+      "200":
+        description: User details returned.
+      "404":
+        description: User not found.
+
+  - path: /users
+    method: POST
+    summary: Create a new user
+    description: Creates and stores a new user in the system.
+    parameters:
+      query: []
+      path: []
+      header:
+        - name: X-Admin-Token
+          type: string
+          required: true
+          description: Admin authorization token.
+    requestBody:
+      contentType: application/json
+      schema:
+        type: object
+        required:
+          - name
+          - email
+        properties:
+          name:
+            type: string
+            description: Full name of the user.
+          email:
+            type: string
+            description: Email address of the user.
+          age:
+            type: integer
+            description: Age of the user.
+    responses:
+      "201":
+        description: User created successfully.
+      "400":
+        description: Invalid request body.
+      "409":
+        description: Email already exists.
+
+  - path: /login
+    method: POST
+    summary: User login
+    description: Authenticates user with email and password.
+    parameters:
+      query: []
+      path: []
+      header: []
+    requestBody:
+      contentType: application/json
+      schema:
+        type: object
+        required:
+          - email
+          - password
+        properties:
+          email:
+            type: string
+          password:
+            type: string
+    responses:
+      "200":
+        description: Login successful.
+      "401":
+        description: Invalid credentials.
+      "429":
+        description: Too many login attempts.
